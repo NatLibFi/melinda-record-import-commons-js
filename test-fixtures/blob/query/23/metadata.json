@@ -1,0 +1,8 @@
+{
+  "description": "Query blob: state PROCESSED + statisticsCollected true => collected => 1 Blob",
+  "only": false,
+  "operationParams": {
+    "state": "PROCESSED",
+    "statisticsCollected": true
+  }
+}

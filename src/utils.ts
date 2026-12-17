@@ -62,6 +62,7 @@ export interface BlobQueryParams {
   contentType?: string | string[];
   creationTime?: string;
   modificationTime?: string;
+  statisticsCollected?: boolean;
 }
 
 export interface BlobQueryDoc {
@@ -70,10 +71,11 @@ export interface BlobQueryDoc {
   state?: {$in: string[]};
   creationTime?: {$gte: string; $lte: string};
   modificationTime?: {$gte: string; $lte: string};
+  statisticsCollectionTime?: null | {$ne: null};
 }
 
 export function generateBlobQuery(params: BlobQueryParams, user?: UserInfo) {
-  const {profile, contentType, state, creationTime, modificationTime} = params;
+  const {profile, contentType, state, creationTime, modificationTime, statisticsCollected} = params;
   const doc: BlobQueryDoc = {...formatProfile(profile, user)};
 
   if (contentType) {
@@ -113,6 +115,15 @@ export function generateBlobQuery(params: BlobQueryParams, user?: UserInfo) {
         $lte: formatTime(timestampArray[1]!, false)
       };
     }
+  }
+
+  // Matching null also matches blobs where the field does not exist (blobs created before the field was introduced)
+  if (statisticsCollected === true) {
+    doc.statisticsCollectionTime = {$ne: null};
+  }
+
+  if (statisticsCollected === false) {
+    doc.statisticsCollectionTime = null;
   }
 
   // console.log(JSON.stringify(doc)); // eslint-disable-line
@@ -214,6 +225,7 @@ export interface NextBlobParams {
   profileIds: string[];
   state: keyof typeof BLOB_STATE;
   importOfflinePeriod?: OfflinePeriodConfig;
+  statisticsCollected?: boolean;
 }
 
 export async function getNextBlob(mongoOperator: MongoBlobsOperator, params: NextBlobParams, nowTime: string | false = false): Promise<BlobDocument | false> {
@@ -227,7 +239,8 @@ export async function getNextBlob(mongoOperator: MongoBlobsOperator, params: Nex
         limit: 1,
         getAll: false,
         profile: params.profileIds.join(','),
-        state: params.state
+        state: params.state,
+        ...(params.statisticsCollected === undefined ? {} : {statisticsCollected: params.statisticsCollected})
       });
       emitter.on('blobs', blobs => {
         [nextBlob] = blobs;

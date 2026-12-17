@@ -1,0 +1,13 @@
+{
+  "description": "setStatisticsCollected on PROCESSED blob => OK, timestamp set",
+  "only": false,
+  "operationParams": {
+    "id": "001",
+    "payload": {
+      "op": "setStatisticsCollected"
+    }
+  },
+  "expectedToFail": false,
+  "expectedErrorStatus": 200,
+  "expectedErrorMessage": ""
+}
