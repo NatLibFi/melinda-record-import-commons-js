@@ -1,0 +1,26 @@
+{
+  "description": "Get next blob: profile PROCESSED, statistics not collected => uncollected blob",
+  "only": false,
+  "method": "getNextBlob",
+  "profileIds": [
+    "profile"
+  ],
+  "state": "PROCESSED",
+  "statisticsCollected": false,
+  "importOfflinePeriod": {
+    "startHour": 10,
+    "lengthHours": 3
+  },
+  "nowTime": "2024-07-30T19:01:00.000Z",
+  "expectedResult": {
+    "id": "001",
+    "correlationId": "",
+    "profile": "profile",
+    "cataloger": "",
+    "notificationEmail": "",
+    "contentType": "application/json",
+    "state": "PROCESSED",
+    "creationTime": "2024-07-30T08:08:30.000Z",
+    "modificationTime": "2024-07-30T08:20:30.000Z"
+  }
+}
