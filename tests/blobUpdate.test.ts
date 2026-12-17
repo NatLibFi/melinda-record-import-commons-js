@@ -68,14 +68,20 @@ async function callback({
   function dumpParser(dump) {
     // Drop timestamps
     const blobmetadatas = dump.blobmetadatas.map(blobmetadata => {
-      const {_id, modificationTime, creationTime, timestamp, processingInfo, ...rest} = blobmetadata; // eslint-disable-line no-unused-vars
+      const {_id, modificationTime, creationTime, timestamp, statisticsCollectionTime, processingInfo, ...rest} = blobmetadata; // eslint-disable-line no-unused-vars
       const {numberOfRecords, failedRecords, importResults} = processingInfo;
 
       const handledFailedRecords = failedRecords.map(({timestamp, ...rest}) => rest); // eslint-disable-line no-unused-vars
       const handledImportResults = importResults.map(({timestamp, ...rest}) => rest); // eslint-disable-line no-unused-vars
-      return {...rest, processingInfo: {numberOfRecords, failedRecords: handledFailedRecords, importResults: handledImportResults}};
+      // Timestamp value varies, check only that a valid ISO timestamp was set
+      const handledStatisticsCollectionTime = statisticsCollectionTime === undefined ? {} : {statisticsCollectionTime: isIsoTimestamp(statisticsCollectionTime) ? '<timestamp>' : statisticsCollectionTime};
+      return {...rest, ...handledStatisticsCollectionTime, processingInfo: {numberOfRecords, failedRecords: handledFailedRecords, importResults: handledImportResults}};
     });
 
     return {blobmetadatas};
   }
+}
+
+function isIsoTimestamp(value) {
+  return typeof value === 'string' && !isNaN(Date.parse(value)) && new Date(value).toISOString() === value;
 }

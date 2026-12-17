@@ -46,6 +46,7 @@ async function callback({
   nowTime,
   profileIds = false,
   state = '',
+  statisticsCollected = undefined,
   expectedResult,
   expectedToFail = false,
   expectedErrorStatus = 200,
@@ -61,7 +62,7 @@ async function callback({
       const mongoUri = await mongoFixtures.getUri();
       await mongoFixtures.populate(getFixture('dbContents.json'));
       const mongoOperator = await createMongoBlobsOperator(mongoUri, '');
-      const result = await getNextBlob(mongoOperator, {profileIds, state, importOfflinePeriod}, nowTime);
+      const result = await getNextBlob(mongoOperator, {profileIds, state, importOfflinePeriod, statisticsCollected}, nowTime);
       return assert.deepEqual(result, expectedResult);
     }
 

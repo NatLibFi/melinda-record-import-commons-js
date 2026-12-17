@@ -26,6 +26,7 @@ export interface BlobDocument {
   state: keyof typeof BLOB_STATE;
   creationTime: string;
   modificationTime: string;
+  statisticsCollectionTime?: string | null;
   processingInfo: {
     transformationError: Record<string, unknown>;
     numberOfRecords: number;
@@ -43,6 +44,7 @@ export interface QueryBlobParams {
   state?: keyof typeof BLOB_STATE;
   creationTime?: string;
   modificationTime?: string;
+  statisticsCollected?: boolean;
 }
 
 export interface CreateBlobParams {
@@ -121,6 +123,7 @@ export async function createMongoBlobsOperator(mongoUrl: string, db = 'db'): Pro
    * @param {string} params.state Blob state
    * @param {string} params.cretionTime format '2024-08-30' or '2024-08-30T12:00:00.000Z' or '2024-08-30,2024-09-01'
    * @param {string} params.modificationTime format '2024-08-30' or '2024-08-30T12:00:00.000Z' or '2024-08-30,2024-09-01'
+   * @param {boolean} params.statisticsCollected true: only blobs with statistics collected, false: only blobs without
    * @returns {EventEmitter} Emits event on blobs, error and end
    */
   function queryBlob(params: QueryBlobParams, user?: UserInfo): QueryBlobEmitter {
@@ -288,8 +291,9 @@ export async function createMongoBlobsOperator(mongoUrl: string, db = 'db'): Pro
       throw new ApiError(httpStatus.UNPROCESSABLE_ENTITY, 'Blob update operation error');
     }
 
+    // Statistics are collected from finished blobs, so setting the collection timestamp is allowed in any state
     const updateIfNotInStates = [BLOB_STATE.TRANSFORMATION_FAILED, BLOB_STATE.ABORTED, BLOB_STATE.PROCESSED];
-    if (updateIfNotInStates.some(state => state === blob.state)) {
+    if (op !== BLOB_UPDATE_OPERATIONS.setStatisticsCollected && updateIfNotInStates.some(state => state === blob.state)) {
       throw new ApiError(httpStatus['CONFLICT'] as number, 'Not valid blob state for update');
     }
 
@@ -426,6 +430,15 @@ export async function createMongoBlobsOperator(mongoUrl: string, db = 'db'): Pro
           $set: {
             modificationTime: nowDate,
             notificationEmail: updatePayload.notificationEmail
+          }
+        };
+      }
+
+      if (op === BLOB_UPDATE_OPERATIONS.setStatisticsCollected) {
+        // modificationTime is intentionally not touched: collecting statistics does not modify the blob processing
+        return {
+          $set: {
+            statisticsCollectionTime: nowDate
           }
         };
       }

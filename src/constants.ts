@@ -9,8 +9,6 @@ export const BLOB_STATE = {
   PROCESSING: 'PROCESSING',
   PROCESSING_BULK: 'PROCESSING_BULK',
   PROCESSED: 'PROCESSED',
-  COLLECTING: 'COLLECTING',
-  PROCESSED_AND_COLLECTED: 'PROCESSED_AND_COLLECTED',
   ABORTED: 'ABORTED'
 } as const;
 
@@ -22,6 +20,7 @@ export const BLOB_UPDATE_OPERATIONS = {
   resetImportResults: 'resetImportResults',
   setCataloger: 'setCataloger',
   setNotificationEmail: 'setNotificationEmail',
+  setStatisticsCollected: 'setStatisticsCollected',
   transformationFailed: 'transformationFailed',
   transformedRecord: 'transformedRecord',
   updateState: 'updateState'

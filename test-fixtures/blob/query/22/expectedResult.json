@@ -1,0 +1,25 @@
+[
+  {
+    "id": "001",
+    "correlationId": "",
+    "profile": "profile",
+    "cataloger": "",
+    "notificationEmail": "",
+    "contentType": "application/json",
+    "state": "PROCESSED",
+    "creationTime": "2024-07-30T08:08:30.000Z",
+    "modificationTime": "2024-07-30T08:20:30.000Z"
+  },
+  {
+    "id": "003",
+    "correlationId": "",
+    "profile": "profile",
+    "cataloger": "",
+    "notificationEmail": "",
+    "contentType": "application/json",
+    "state": "PROCESSED",
+    "creationTime": "2024-07-30T08:08:30.000Z",
+    "modificationTime": "2024-07-30T08:20:30.000Z",
+    "statisticsCollectionTime": null
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "blobmetadatas": [
+    {
+      "processingInfo": {
+        "numberOfRecords": 1,
+        "failedRecords": [],
+        "importResults": [
+          {
+            "status": "CREATED",
+            "metadata": {
+              "id": "000000001",
+              "title": "Tietue 1",
+              "message": "Created record 000000001."
+            }
+          }
+        ]
+      },
+      "notificationEmail": "",
+      "id": "001",
+      "correlationId": "",
+      "profile": "profile",
+      "cataloger": "",
+      "contentType": "application/json",
+      "state": "PROCESSED",
+      "statisticsCollectionTime": "<timestamp>"
+    }
+  ]
+}
